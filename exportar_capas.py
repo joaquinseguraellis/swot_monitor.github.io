@@ -1,38 +1,35 @@
-"""Convierte los shapefiles de APRHI-PIHC (y subcarpetas) a capas.js (GeoJSON en EPSG:4326).
-Los originales no se modifican. Ejecutar: python exportar_capas.py
-"""
+"""Export APRHI-PIHC shapefiles as GeoJSON in EPSG:4326 without changing the source files."""
 import json
 import warnings
 from pathlib import Path
 
 import geopandas as gpd
 
-ORIGEN = Path(r"C:\Users\joako\OneDrive\1 - Posgrado\Workspace\00 - Datos\Informacion Geoespacial\APRHI-PIHC")
-SALIDA = Path(__file__).parent / "capas.js"
-TOLERANCIA_M = 25  # simplificación en el CRS original (metros)
+SOURCE = Path(r"C:\Users\joako\OneDrive\1 - Posgrado\Workspace\00 - Datos\Informacion Geoespacial\APRHI-PIHC")
+OUTPUT = Path(__file__).parent / "capas.js"
+TOLERANCE_M = 25
 
-# Estilo por tipo de geometría; orden = orden de apilado (primero abajo)
-ORDEN = ["Unidades_de_gestion_hidrica", "Cuencas_interprovinciales", "Cuencas_Interprovinciales_en_Córdoba_1_1",
-         "Subcuencas", "Subcuenca_Embalses", "Cuerpos_de_agua_naturales", "Embalses", "Cursos_de_agua_2021"]
-COLORES = ["#7b3294", "#d95f02", "#e6ab02", "#1b9e77", "#666666", "#56b4e9", "#0072b2", "#08306b"]
+LAYER_ORDER = ["Unidades_de_gestion_hidrica", "Cuencas_interprovinciales", "Cuencas_Interprovinciales_en_Córdoba_1_1",
+               "Subcuencas", "Subcuenca_Embalses", "Cuerpos_de_agua_naturales", "Embalses", "Cursos_de_agua_2021"]
+COLORS = ["#7b3294", "#d95f02", "#e6ab02", "#1b9e77", "#666666", "#56b4e9", "#0072b2", "#08306b"]
 
 warnings.filterwarnings("ignore")
-archivos = sorted(ORIGEN.rglob("*.shp"), key=lambda f: ORDEN.index(f.stem) if f.stem in ORDEN else 99)
-capas = []
-for i, shp in enumerate(archivos):
-    gdf = gpd.read_file(shp)
-    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
-    gdf["geometry"] = gdf.geometry.simplify(TOLERANCIA_M, preserve_topology=True)
-    gdf = gdf.to_crs(4326)
-    gdf["geometry"] = gdf.geometry.set_precision(1e-5)
-    gj = json.loads(gdf.to_json(drop_id=True))
-    capas.append({
-        "nombre": shp.stem.replace("_", " "),
-        "tipo": "linea" if "Line" in gdf.geom_type.iloc[0] else "poligono",
-        "color": COLORES[i % len(COLORES)],
-        "datos": gj,
+files = sorted(SOURCE.rglob("*.shp"), key=lambda path: LAYER_ORDER.index(path.stem) if path.stem in LAYER_ORDER else 99)
+layers = []
+for index, path in enumerate(files):
+    frame = gpd.read_file(path)
+    frame = frame[frame.geometry.notna() & ~frame.geometry.is_empty]
+    frame["geometry"] = frame.geometry.simplify(TOLERANCE_M, preserve_topology=True)
+    frame = frame.to_crs(4326)
+    frame["geometry"] = frame.geometry.set_precision(1e-5)
+    geojson = json.loads(frame.to_json(drop_id=True))
+    layers.append({
+        "nombre": path.stem.replace("_", " "),
+        "tipo": "linea" if "Line" in frame.geom_type.iloc[0] else "poligono",
+        "color": COLORS[index % len(COLORS)],
+        "datos": geojson,
     })
-    print(shp.stem, len(gdf))
+    print(path.stem, len(frame))
 
-SALIDA.write_text("const CAPAS = " + json.dumps(capas, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-print(f"{SALIDA} {SALIDA.stat().st_size / 1e6:.1f} MB")
+OUTPUT.write_text("const CAPAS = " + json.dumps(layers, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+print(f"{OUTPUT} {OUTPUT.stat().st_size / 1e6:.1f} MB")
