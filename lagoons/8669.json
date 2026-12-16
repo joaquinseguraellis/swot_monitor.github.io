@@ -3,70 +3,6 @@
   "id_reference": "index of max_extent shapefile; not a persistent identifier",
   "series": [
     {
-      "time": "2025-12-05T07:38:18.725046233+00:00",
-      "cycle": 42,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 13.685648072655724,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2025-12-05T18:27:35.354505400+00:00",
-      "cycle": 42,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 12.941228511658176,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2025-12-16T16:50:22.578014366+00:00",
-      "cycle": 43,
-      "pass_number": 89,
-      "wse_mean_m": null,
-      "detected_area_ha": 13.95622762916295,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2026-11-04T03:39:33.731372933+00:00",
-      "cycle": 58,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 5.836232071655142,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-11-15T02:02:22.792454633+00:00",
       "cycle": 59,
       "pass_number": 76,
@@ -115,5 +51,5 @@
       38.598797001271436
     ]
   },
-  "generated_at_utc": "2026-12-15T20:24:15.432304+00:00"
+  "generated_at_utc": "2026-12-16T15:58:23.765217+00:00"
 }

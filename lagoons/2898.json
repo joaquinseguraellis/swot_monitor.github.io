@@ -3,54 +3,6 @@
   "id_reference": "index of max_extent shapefile; not a persistent identifier",
   "series": [
     {
-      "time": "2024-04-30T02:35:58.951394500+00:00",
-      "cycle": 14,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 6.407050022523495,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2024-04-30T13:25:24.186156500+00:00",
-      "cycle": 14,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 5.726150235584303,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2026-03-19T15:23:45.397397566+00:00",
-      "cycle": 47,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 9.674910463899389,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-03-20T02:13:01.838358633+00:00",
       "cycle": 47,
       "pass_number": 367,
@@ -95,5 +47,5 @@
       13.71444226257833
     ]
   },
-  "generated_at_utc": "2026-12-15T19:22:53.556218+00:00"
+  "generated_at_utc": "2026-12-16T14:51:28.702379+00:00"
 }

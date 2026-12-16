@@ -83,22 +83,6 @@
       "neighbor_count": 9
     },
     {
-      "time": "2024-04-09T16:40:19.544656366+00:00",
-      "cycle": 13,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 68.10807308402937,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2024-04-30T02:35:58.951394500+00:00",
       "cycle": 14,
       "pass_number": 354,
@@ -115,22 +99,6 @@
       "neighbor_count": 11
     },
     {
-      "time": "2024-04-30T13:25:24.186156500+00:00",
-      "cycle": 14,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 61.87257945686469,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2024-05-20T23:21:12.305813433+00:00",
       "cycle": 15,
       "pass_number": 354,
@@ -145,22 +113,6 @@
       "local_median_m": 150.5989702348661,
       "filter_threshold_m": 0.5,
       "neighbor_count": 12
-    },
-    {
-      "time": "2024-05-21T10:10:28.962023233+00:00",
-      "cycle": 15,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 46.49390353411725,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2024-06-10T20:06:17.947985600+00:00",
@@ -195,22 +147,6 @@
       "neighbor_count": 12
     },
     {
-      "time": "2024-06-22T05:18:22.094069200+00:00",
-      "cycle": 17,
-      "pass_number": 89,
-      "wse_mean_m": null,
-      "detected_area_ha": 77.464600398329,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2024-07-01T16:51:20.890490366+00:00",
       "cycle": 17,
       "pass_number": 354,
@@ -225,22 +161,6 @@
       "local_median_m": 150.578840490331,
       "filter_threshold_m": 0.5,
       "neighbor_count": 12
-    },
-    {
-      "time": "2024-07-02T03:40:37.419149300+00:00",
-      "cycle": 17,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 80.11870168970509,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2024-07-22T13:36:26.380892933+00:00",
@@ -355,54 +275,6 @@
       "neighbor_count": 10
     },
     {
-      "time": "2024-09-23T14:40:59.781383833+00:00",
-      "cycle": 21,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 39.44263829304906,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.6809069013745744,
-      "level_status": "insufficient_reliable_area",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2024-10-14T00:36:47.568874+00:00",
-      "cycle": 22,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 64.16800796167452,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2024-10-14T11:26:04.350645800+00:00",
-      "cycle": 22,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 63.49041580850716,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2024-11-03T21:21:51.562657633+00:00",
       "cycle": 23,
       "pass_number": 354,
@@ -417,22 +289,6 @@
       "local_median_m": 150.54840074986018,
       "filter_threshold_m": 0.5,
       "neighbor_count": 10
-    },
-    {
-      "time": "2024-11-04T08:11:08.275289933+00:00",
-      "cycle": 23,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 68.22072363542952,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2024-11-24T18:06:57.280175766+00:00",
@@ -467,22 +323,6 @@
       "neighbor_count": 8
     },
     {
-      "time": "2024-12-16T01:41:17.425181466+00:00",
-      "cycle": 25,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 65.84671700614092,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-01-05T11:37:05.272112666+00:00",
       "cycle": 26,
       "pass_number": 354,
@@ -497,22 +337,6 @@
       "local_median_m": 150.54369937268194,
       "filter_threshold_m": 0.5,
       "neighbor_count": 8
-    },
-    {
-      "time": "2025-01-05T22:26:21.728728766+00:00",
-      "cycle": 26,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 61.30144654298506,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2025-01-26T08:22:10.035515933+00:00",
@@ -563,22 +387,6 @@
       "neighbor_count": 10
     },
     {
-      "time": "2025-02-16T15:56:31.109620466+00:00",
-      "cycle": 28,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 58.43578197019038,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-03-09T01:52:17.916857966+00:00",
       "cycle": 29,
       "pass_number": 354,
@@ -609,22 +417,6 @@
       "local_median_m": 150.46039731240683,
       "filter_threshold_m": 0.5,
       "neighbor_count": 11
-    },
-    {
-      "time": "2025-03-30T09:26:39.578084700+00:00",
-      "cycle": 30,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 50.68103345002841,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2025-04-19T19:22:28.865939733+00:00",
@@ -675,22 +467,6 @@
       "neighbor_count": 11
     },
     {
-      "time": "2025-05-11T02:56:47.810470266+00:00",
-      "cycle": 32,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 70.74901743173905,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-05-31T12:52:38.295845800+00:00",
       "cycle": 33,
       "pass_number": 354,
@@ -737,22 +513,6 @@
       "local_median_m": 150.46853352799974,
       "filter_threshold_m": 0.5,
       "neighbor_count": 12
-    },
-    {
-      "time": "2025-06-21T20:26:59.360393300+00:00",
-      "cycle": 34,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 68.0702483147756,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2025-07-12T06:22:49.273629433+00:00",
@@ -803,22 +563,6 @@
       "neighbor_count": 10
     },
     {
-      "time": "2025-08-02T13:57:09.912196333+00:00",
-      "cycle": 36,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 70.40289021483767,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-08-22T23:52:58.339767433+00:00",
       "cycle": 37,
       "pass_number": 354,
@@ -833,22 +577,6 @@
       "local_median_m": 150.47205199543228,
       "filter_threshold_m": 0.5,
       "neighbor_count": 10
-    },
-    {
-      "time": "2025-08-23T10:42:15.053767700+00:00",
-      "cycle": 37,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 63.3258009397356,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.7058330022631606,
-      "level_status": "insufficient_reliable_area",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2025-09-12T20:38:01.380540400+00:00",
@@ -899,38 +627,6 @@
       "neighbor_count": 9
     },
     {
-      "time": "2025-10-04T04:12:22.485989933+00:00",
-      "cycle": 39,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 67.94499197944654,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2025-10-24T14:08:11.958204833+00:00",
-      "cycle": 40,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 73.29176210766417,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-11-14T10:53:14.490597+00:00",
       "cycle": 41,
       "pass_number": 354,
@@ -945,22 +641,6 @@
       "local_median_m": 150.71262898720985,
       "filter_threshold_m": 0.6785735436312577,
       "neighbor_count": 8
-    },
-    {
-      "time": "2025-11-14T21:42:31.072148266+00:00",
-      "cycle": 41,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 74.93838637281839,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2025-12-05T07:38:18.725046233+00:00",
@@ -979,22 +659,6 @@
       "neighbor_count": 9
     },
     {
-      "time": "2025-12-05T18:27:35.354505400+00:00",
-      "cycle": 42,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 73.06806850029254,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2025-12-26T04:23:24.172241966+00:00",
       "cycle": 43,
       "pass_number": 354,
@@ -1009,22 +673,6 @@
       "local_median_m": 150.72981652684308,
       "filter_threshold_m": 0.5,
       "neighbor_count": 8
-    },
-    {
-      "time": "2025-12-26T15:12:40.967761266+00:00",
-      "cycle": 43,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 67.41991668586007,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-01-16T01:08:28.119698400+00:00",
@@ -1043,22 +691,6 @@
       "neighbor_count": 8
     },
     {
-      "time": "2026-01-16T11:57:44.782623466+00:00",
-      "cycle": 44,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 69.03013053307276,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-02-05T21:53:32.840494533+00:00",
       "cycle": 45,
       "pass_number": 354,
@@ -1073,22 +705,6 @@
       "local_median_m": 150.78501628330775,
       "filter_threshold_m": 0.8498194244295314,
       "neighbor_count": 10
-    },
-    {
-      "time": "2026-02-06T08:42:49.398581633+00:00",
-      "cycle": 45,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 63.22365100510815,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-02-26T18:38:39.181969566+00:00",
@@ -1137,54 +753,6 @@
       "local_median_m": 150.72981652684308,
       "filter_threshold_m": 0.5,
       "neighbor_count": 10
-    },
-    {
-      "time": "2026-03-20T02:13:01.838358633+00:00",
-      "cycle": 47,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 59.746456151271765,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
-      "time": "2026-04-09T12:08:49.351426900+00:00",
-      "cycle": 48,
-      "pass_number": 354,
-      "wse_mean_m": null,
-      "detected_area_ha": 66.99329070276917,
-      "wse_std_m": 0.1807554708217738,
-      "wse_count": 212,
-      "reliable_area_fraction": 1.0,
-      "level_status": "ok",
-      "wse_unfiltered_m": 151.19695713834943,
-      "filter_status": "suspect",
-      "local_median_m": 150.6915238824226,
-      "filter_threshold_m": 0.5,
-      "neighbor_count": 10
-    },
-    {
-      "time": "2026-04-09T22:58:05.977257266+00:00",
-      "cycle": 48,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 66.77469456543645,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-04-30T08:53:54.880012233+00:00",
@@ -1251,22 +819,6 @@
       "neighbor_count": 9
     },
     {
-      "time": "2026-06-11T13:13:19.536543033+00:00",
-      "cycle": 51,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 74.82775189523349,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-07-01T23:09:08.175337100+00:00",
       "cycle": 52,
       "pass_number": 354,
@@ -1281,22 +833,6 @@
       "local_median_m": 150.66813360749626,
       "filter_threshold_m": 0.5454142014196799,
       "neighbor_count": 8
-    },
-    {
-      "time": "2026-07-02T09:58:24.879572166+00:00",
-      "cycle": 52,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 69.34353135526834,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-07-22T19:54:10.936324800+00:00",
@@ -1315,22 +851,6 @@
       "neighbor_count": 8
     },
     {
-      "time": "2026-07-23T06:43:27.560854133+00:00",
-      "cycle": 53,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 71.29850433322515,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-08-12T16:39:16.684011666+00:00",
       "cycle": 54,
       "pass_number": 354,
@@ -1345,22 +865,6 @@
       "local_median_m": 150.63757219532673,
       "filter_threshold_m": 0.5778125501688625,
       "neighbor_count": 7
-    },
-    {
-      "time": "2026-08-13T03:28:33.300932100+00:00",
-      "cycle": 54,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 69.60251937908299,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-09-02T13:24:21.702874533+00:00",
@@ -1379,22 +883,6 @@
       "neighbor_count": 7
     },
     {
-      "time": "2026-09-23T20:58:42.003911633+00:00",
-      "cycle": 56,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 66.40535313240208,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
-    },
-    {
       "time": "2026-10-14T06:54:28.456592300+00:00",
       "cycle": 57,
       "pass_number": 354,
@@ -1409,22 +897,6 @@
       "local_median_m": 150.54776276737812,
       "filter_threshold_m": 0.5,
       "neighbor_count": 5
-    },
-    {
-      "time": "2026-10-14T17:43:45.203319533+00:00",
-      "cycle": 57,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 57.66289798777483,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     },
     {
       "time": "2026-11-04T03:39:33.731372933+00:00",
@@ -1457,22 +929,6 @@
       "local_median_m": 150.52622098795572,
       "filter_threshold_m": 0.5,
       "neighbor_count": 3
-    },
-    {
-      "time": "2026-11-25T11:13:56.803905400+00:00",
-      "cycle": 59,
-      "pass_number": 367,
-      "wse_mean_m": null,
-      "detected_area_ha": 64.52928504098232,
-      "wse_std_m": null,
-      "wse_count": 0,
-      "reliable_area_fraction": 0.0,
-      "level_status": "no_reliable_polygons",
-      "wse_unfiltered_m": null,
-      "filter_status": "missing_level",
-      "local_median_m": null,
-      "filter_threshold_m": null,
-      "neighbor_count": 0
     }
   ],
   "dem_curve": {
@@ -1587,5 +1043,5 @@
       109.65377976173087
     ]
   },
-  "generated_at_utc": "2026-12-15T19:42:33.164601+00:00"
+  "generated_at_utc": "2026-12-16T15:13:08.297834+00:00"
 }

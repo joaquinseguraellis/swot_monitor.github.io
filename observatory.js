@@ -451,9 +451,7 @@ function populateCharts(data) {
           if (previous && item.cycle > previous.cycle + 1) {
             points.push({ x: (Date.parse(previous.time) + Date.parse(item.time)) / 2, y: null });
           }
-          const value = field === 'detected_area_ha' && !Number.isFinite(item.wse_mean_m)
-            ? null : item[field];
-          points.push({ x: Date.parse(item.time), y: value, time: item.time, cycle: item.cycle });
+          points.push({ x: Date.parse(item.time), y: item[field], time: item.time, cycle: item.cycle });
         });
         historyChart.data.datasets.forEach((dataset, index) => {
           historyChart.setDatasetVisibility(index, historyVisibility[dataset.yAxisID]);
