@@ -51,7 +51,7 @@
           <div>
             <h2 id="methodology-title">Metodología</h2>
           </div>
-          <p class="methodology-intro">El sistema realiza un seguimiento de cuerpos de agua mediante la combinación de observaciones satelitales y datos de elevación del terreno. Cada cuerpo de agua se identifica a partir de un límite de referencia asociado a su extensión histórica. Esto permite comparar las observaciones a lo largo del tiempo dentro de una misma área, aunque el agua que se extienda fuera de ese límite no queda incluida en su superficie estimada.</p>
+          <p class="methodology-intro">El sistema realiza un seguimiento de cuerpos de agua mediante observaciones satelitales. Cada cuerpo de agua se identifica a partir de un límite de referencia asociado a su extensión histórica. Esto permite comparar las observaciones a lo largo del tiempo dentro de una misma área, aunque el agua que se extiende fuera de ese límite no queda incluida en su superficie estimada.</p>
         </div>
         <div class="methodology-grid">
           <article class="methodology-step">
@@ -62,23 +62,23 @@
           <article class="methodology-step">
             <span class="step-number" aria-hidden="true">02</span>
             <h3>Nivel del agua</h3>
-            <p>El nivel se estima a partir de mediciones satelitales ubicadas sobre la superficie de agua detectada. Se consideran la cantidad de mediciones disponibles, su dispersión y la proporción de superficie con información confiable. Cuando un cuerpo de agua presenta varios sectores, se priorizan aquellos cuyos niveles son compatibles con el sector principal. Si la información no cumple los criterios establecidos, no se informa un nivel para esa observación.</p>
+            <p>El nivel se estima a partir de mediciones satelitales sobre la superficie de agua detectada. Se consideran la cantidad de mediciones disponibles, su dispersión y la proporción de superficie con información confiable. Cuando un cuerpo de agua presenta varios sectores, se priorizan aquellos cuyos niveles son compatibles con el sector principal. Si la información no cumple los criterios establecidos, no se informa un nivel para esa observación.</p>
           </article>
           <article class="methodology-step">
             <span class="step-number" aria-hidden="true">03</span>
             <h3>Control temporal</h3>
-            <p>Para reducir la influencia de valores anómalos, cada nivel se compara con las observaciones cercanas en el tiempo del mismo cuerpo de agua, considerando las distintas pasadas satelitales. Los valores que difieren considerablemente del comportamiento local se excluyen de la serie publicada. Cuando no hay suficientes observaciones cercanas, el nivel se conserva sin esta evaluación. Este control utiliza datos anteriores y posteriores a cada fecha y sus resultados deben interpretarse con cautela ante cambios rápidos reales.</p>
+            <p>Para reducir la influencia de valores anómalos, cada nivel se compara con las observaciones cercanas en el tiempo del mismo cuerpo de agua, considerando las distintas pasadas satelitales. Los valores que difieren considerablemente del comportamiento local se excluyen de la serie publicada. Cuando no hay suficientes observaciones cercanas, el nivel se conserva sin esta evaluación.</p>
           </article>
           <article class="methodology-step">
             <span class="step-number" aria-hidden="true">04</span>
-            <h3>Relación área–nivel</h3>
-            <p>Para cada cuerpo de agua se obtiene una curva orientativa a partir de las elevaciones del terreno dentro de su límite de referencia. Para distintos niveles se suma la superficie ubicada por debajo de cada cota. Se trata de una aproximación topográfica: no considera la conectividad hidráulica ni reemplaza una medición de la batimetría, por lo que su confiabilidad puede ser limitada, especialmente en sectores permanentemente cubiertos por agua.</p>
+            <h3>Relación área-nivel</h3>
+            <p>Para cada cuerpo de agua se obtiene una curva orientativa a partir de las elevaciones del terreno dentro de su límite de referencia. Para distintos niveles se suma la superficie ubicada por debajo de cada cota. Se trata de una aproximación topográfica, no considera la conectividad hidráulica ni reemplaza una batimetría.</p>
           </article>
         </div>
         <div class="methodology-notes">
           <h3>Resultados y fuentes</h3>
-          <p>Los resultados permiten analizar la evolución de cuerpos de agua en Argentina y complementar otras fuentes de información para la toma de decisiones. No obstante, están sujetos a la disponibilidad y calidad de las observaciones, a la resolución espacial y a las limitaciones de los modelos empleados. La serie publicada incluye únicamente observaciones con valores válidos de nivel y superficie; esto no garantiza por sí solo que el área estimada sea correcta. Para aplicaciones específicas se recomienda contrastar los resultados con mediciones locales y verificar los sistemas de referencia vertical.</p>
-          <p>Actualmente se utilizan observaciones SWOT para el nivel, Dynamic World para identificar la superficie inundada y FABDEM para caracterizar el terreno. La metodología puede adaptarse a otras fuentes de información.</p>
+          <p>Los resultados permiten analizar la evolución de cuerpos de agua en Argentina y complementar otras fuentes de información para la toma de decisiones. No obstante, están sujetos a la disponibilidad y calidad de las observaciones, a la resolución espacial y a las limitaciones de los modelos empleados. La serie publicada incluye únicamente observaciones con valores válidos de nivel y superficie. Para aplicaciones específicas se recomienda contrastar los resultados con mediciones locales.</p>
+          <p>Actualmente se utilizan observaciones de topografía de la superficie de agua de la misión SWOT, la clasificación de Dynamic World para identificar la superficie inundada y el modelo de elevaciones del terreno FABDEM. La metodología puede adaptarse a otras fuentes de información.</p>
           <p>Fuentes adicionales: capas hidrográficas de APRHI-PIHC e IDECOR. Fechas de observación expresadas en UTC.</p>
         </div>
       </section>
