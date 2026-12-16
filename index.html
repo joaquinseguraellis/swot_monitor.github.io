@@ -3,115 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exploración de cambios de nivel y superficies de referencia de lagunas observadas por SWOT.">
+  <meta name="description" content="Observatorio de superficie y nivel de lagunas observadas por SWOT y Dynamic World.">
   <title>Observatorio de lagunas SWOT</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="capas.js"></script>
-  <script defer src="lagunas.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="swtpi.js"></script>
+  <script defer src="dw_water.js"></script>
+  <script defer src="lagoon_index.js"></script>
+  <script defer src="observatory.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
       <div>
-        <p class="eyebrow">Monitoreo satelital · NASA SWOT</p>
         <h1>Observatorio de lagunas</h1>
-        <p>Identificá dónde se registran los mayores cambios de nivel.</p>
+        <p>Exploración de la superficie y el nivel de las lagunas.</p>
       </div>
-      <div class="reference"><span>Mes de referencia</span><strong id="reference-month">—</strong></div>
+      <div class="institution-logos" aria-label="Logos institucionales">
+        <img src="logos/color_FCEFyN-UNC.png" alt="Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba">
+        <img src="logos/Conicet_Logo_con_letras.png" alt="CONICET">
+        <img src="logos/IMASL-2017-(TRANSPARENTE).png" alt="IMASL">
+      </div>
     </div>
   </header>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <div class="site-nav-inner">
+      <a href="#inicio" data-page="inicio" aria-current="page">Inicio</a>
+      <a href="#mapa" data-page="mapa">Mapa</a>
+    </div>
+  </nav>
 
   <main>
-    <section class="notice" aria-label="Alcance de las alertas">
-      <strong>Priorización exploratoria, no alerta de riesgo.</strong>
-      Los sectores destacados corresponden a las 10 lagunas con mayor cambio mensual absoluto disponible;
-      no indican inundación, daños ni un umbral de alerta validado.
-    </section>
-
-    <section aria-labelledby="statistics-title">
+    <div id="page-inicio">
+      <section class="intro card" aria-labelledby="intro-title">
+        <p class="eyebrow">Observación del territorio</p>
+        <h2 id="intro-title">Un espacio para explorar las lagunas</h2>
+        <p>Este observatorio reúne información sobre la superficie y el nivel de las lagunas para explorar sus cambios en el tiempo y su distribución en el territorio.</p>
+        <a class="primary-link" href="#mapa">Explorar el mapa</a>
+      </section>
+      <section class="card methodology" aria-labelledby="methodology-title">
+        <h2 id="methodology-title">Cómo se procesaron los datos</h2>
+        <p>Se combinan observaciones de superficie de Dynamic World y niveles de NASA SWOT para cada laguna. El nivel se obtiene a partir de componentes que cumplen criterios de calidad. La curva hipsométrica área–nivel se estima con FABDEM sin conectividad ni batimetría.</p>
+        <p>Las geometrías de extensión máxima se simplificaron y se muestran en EPSG:4326; no representan la superficie observada en cada fecha. Las observaciones ausentes no equivalen a cero, la curva no se extrapola y no se asume que el datum vertical de ambas fuentes sea equivalente.</p>
+        <p>Los cambios comparan la última observación con el ciclo inmediatamente anterior de la misma pasada, cuando existen ambos datos. Las fechas pueden diferir entre lagunas. El porcentaje de superficie compara la última observación con la máxima observada en su serie. Estos indicadores no incorporan exposición ni vulnerabilidad.</p>
+        <p>Fuentes adicionales: capas hidrográficas de APRHI-PIHC e IDECOR. Fechas de observación expresadas en UTC.</p>
+      </section>
+      <section class="card methodology" aria-labelledby="about-title">
+        <h2 id="about-title">Quiénes somos</h2>
+        <p>El observatorio presenta información geoespacial para facilitar la exploración de lagunas y sus variaciones. En el encabezado se muestran los logotipos de la Facultad de Ciencias Exactas, Físicas y Naturales de la UNC, CONICET e IMASL.</p>
+      </section>
+      <section class="card methodology" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Catálogo y actualización</h2>
+        <p>Se muestran exclusivamente las lagunas con JSON en <code>lagoons</code>. El ID corresponde al índice de la capa de extensión máxima y no es persistente.</p>
+        <p>Para actualizar el catálogo, agregar o quitar archivos JSON y ejecutar <code>python export_lagoon_index.py</code> con GeoPandas instalado. Usar <code>--bodies</code> para cambiar la ruta de la capa de referencia. Para abrir localmente la página y cargar los JSON, ejecutar <code>python -m http.server</code> en esta carpeta y visitar <code>http://localhost:8000</code>.</p>
+      </section>
+    </div>
+    <section id="page-mapa" aria-labelledby="map-title" hidden>
       <div class="section-heading">
-        <div><p class="eyebrow">Panorama general</p><h2 id="statistics-title">Estadísticas del mes</h2></div>
-        <p>Solo se comparan lagunas con datos en el mes de referencia y el anterior.</p>
-      </div>
-      <div class="stats" id="statistics"></div>
-    </section>
-
-    <section aria-labelledby="map-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Exploración territorial</p><h2 id="map-title">Mapa de cambios</h2></div>
-        <p>Seleccioná una laguna o un marcador para consultar sus datos.</p>
+        <div><p class="eyebrow">Exploración territorial</p><h2 id="map-title">Lagunas disponibles</h2></div>
+        <p><strong id="lagoon-count">—</strong> · Seleccioná una laguna en el mapa para ver su detalle.</p>
       </div>
       <div class="workspace">
         <div class="map-card">
           <div class="map-toolbar">
             <label for="map-metric">Colorear por</label>
             <select id="map-metric">
-              <option value="change">Variación mensual de nivel</option>
-              <option value="area">Superficie de referencia</option>
+              <option value="area_change_ha">Cambio de superficie</option>
+              <option value="level_change_m">Cambio de nivel</option>
+              <option value="area_pct_max">% de la superficie máxima observada</option>
             </select>
-            <button type="button" id="reset-view">Ver toda el área</button>
+            <button type="button" id="reset-view">Ver todas</button>
           </div>
-          <div id="map" aria-label="Mapa interactivo de lagunas y capas hidrológicas"></div>
+          <div id="map" aria-label="Mapa de lagunas con datos disponibles"></div>
           <div class="map-footer">
             <div id="legend" aria-live="polite"></div>
-            <details>
-              <summary>Capas del mapa</summary>
-              <div id="layers" class="layer-list"></div>
-            </details>
           </div>
           <div id="map-errors" class="map-errors" role="status" aria-live="polite"></div>
         </div>
-        <aside class="card details-card" aria-labelledby="lake-title">
-          <p class="eyebrow">Detalle individual</p>
-          <h3 id="lake-title">Laguna seleccionada</h3>
-          <p id="lake-placeholder">Seleccioná una laguna en el mapa o en el ranking.</p>
-          <div id="lake-details" hidden>
-            <p class="lake-id" id="lake-id"></p>
-            <dl class="lake-facts" id="lake-facts"></dl>
-            <h4>Historial de nivel estimado</h4>
-            <p class="small">Reconstruido desde el nivel del mes de referencia y las diferencias disponibles. Los cortes indican datos insuficientes.</p>
-            <div class="chart-container"><canvas id="history-chart" role="img" aria-label="Historial estimado de nivel de la laguna seleccionada"></canvas></div>
-            <p id="history-status" class="small" role="status"></p>
+        <aside class="card details-card" aria-label="Panel lateral">
+          <div class="tabs" role="tablist" aria-label="Panel lateral">
+            <button type="button" role="tab" id="tab-lagoon" data-tab="lagoon" aria-controls="panel-lagoon" aria-selected="true">Laguna seleccionada</button>
+            <button type="button" role="tab" id="tab-layers" data-tab="layers" aria-controls="panel-layers" aria-selected="false" tabindex="-1">Capas</button>
+            <button type="button" role="tab" id="tab-ranking" data-tab="ranking" aria-controls="panel-ranking" aria-selected="false" tabindex="-1">Ranking</button>
+          </div>
+          <div id="panel-layers" role="tabpanel" aria-labelledby="tab-layers" tabindex="0" hidden>
+            <div id="layers" class="layer-list"></div>
+          </div>
+          <div id="panel-ranking" role="tabpanel" aria-labelledby="tab-ranking" tabindex="0" hidden>
+            <p class="eyebrow">Priorización exploratoria</p>
+            <h3>Ranking de lagunas</h3>
+            <p id="ranking-description" class="small"></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Posición</th><th scope="col">Laguna</th><th scope="col" id="ranking-metric"></th></tr></thead>
+                <tbody id="ranking-body"></tbody>
+              </table>
+            </div>
+            <p id="ranking-empty" class="small" hidden>No hay datos comparables para este ranking.</p>
+          </div>
+          <div id="panel-lagoon" role="tabpanel" aria-labelledby="tab-lagoon" tabindex="0">
+            <p class="eyebrow">Detalle individual</p>
+            <h3 id="lake-title">Laguna seleccionada</h3>
+            <p id="lake-placeholder">Seleccioná una laguna para consultar sus observaciones.</p>
+            <p id="lake-status" class="small" role="status" aria-live="polite"></p>
+            <div id="lake-details" hidden>
+              <p class="lake-id" id="lake-id"></p>
+              <dl class="lake-facts" id="lake-facts"></dl>
+              <h4>Serie temporal observada</h4>
+              <p class="small">La superficie se muestra solo cuando la misma observación tiene nivel válido. Los espacios indican datos ausentes o filtrados, no ceros; cada línea corresponde a una pasada.</p>
+              <div class="chart-container"><canvas id="history-chart" role="img" aria-label="Serie temporal de superficie y nivel observados"></canvas></div>
+              <h4>Curva superficie–nivel</h4>
+              <p class="small">Estimación FABDEM sin conectividad; los puntos son observaciones con superficie y nivel. No es batimetría.</p>
+              <div class="chart-container"><canvas id="curve-chart" role="img" aria-label="Curva de superficie y nivel estimada y observaciones"></canvas></div>
+            </div>
           </div>
         </aside>
       </div>
     </section>
-
-    <section aria-labelledby="ranking-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Priorización</p><h2 id="ranking-title">Ranking de lagunas</h2></div>
-        <p>Seleccioná una fila para ubicar la laguna en el mapa.</p>
-      </div>
-      <div class="card ranking-card">
-        <label for="ranking-type">Ordenar por</label>
-        <select id="ranking-type">
-          <option value="absolute">Mayor cambio mensual absoluto</option>
-          <option value="increase">Mayores aumentos mensuales</option>
-          <option value="decrease">Mayores descensos mensuales</option>
-          <option value="area">Mayor superficie de referencia</option>
-        </select>
-        <p id="ranking-description" class="small"></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Posición</th><th scope="col">Laguna</th><th scope="col">Variación mensual</th><th scope="col">Superficie de referencia</th><th scope="col">Ubicación aprox.</th></tr></thead>
-            <tbody id="ranking-body"></tbody>
-          </table>
-        </div>
-        <p id="ranking-empty" class="small" hidden>No hay datos disponibles para este ranking.</p>
-      </div>
-    </section>
-
-    <section class="card methodology" aria-labelledby="methodology-title">
-      <h2 id="methodology-title">Datos y metodología</h2>
-      <p>Fuente: NASA SWOT L2_HR_PIXC; capas hidrográficas APRHI-PIHC e IDECOR. Los niveles se filtran por calidad y se promedian por mes; la variación mensual es la diferencia entre dos medias mensuales consecutivas.</p>
-      <p>La superficie (ha) proviene de un polígono de referencia, no de una medición mensual. Su suma no representa necesariamente una superficie única sin superposiciones. No es posible calcular cambios de superficie con los datos publicados. Como no se dispone de la serie histórica completa de nivel, el gráfico reconstruye los niveles conectados al mes de referencia mediante las diferencias mensuales e interanuales disponibles. Es una estimación parcial y puede acumular errores de redondeo; no se interpolan datos faltantes. El mapa representa coordenadas geográficas en EPSG:4326; Leaflet las visualiza en Web Mercator.</p>
-      <p>La clasificación destaca cambios relativos dentro del conjunto disponible; no considera exposición, vulnerabilidad ni incertidumbre y no reemplaza una evaluación hidrológica.</p>
-    </section>
   </main>
-  <footer>Observatorio de lagunas · Datos de referencia: <span id="footer-month">—</span></footer>
+  <footer>Observatorio de lagunas · Fechas de observación expresadas en UTC</footer>
 </body>
 </html>

@@ -1,0 +1,85 @@
+{
+  "id": 11032,
+  "id_reference": "index of max_extent shapefile; not a persistent identifier",
+  "series": [
+    {
+      "time": "2025-05-11T02:56:47.810470266+00:00",
+      "cycle": 32,
+      "pass_number": 367,
+      "wse_mean_m": 125.93580392690804,
+      "detected_area_ha": 5.073607501772819,
+      "wse_std_m": 0.1052840722171681,
+      "wse_count": 13,
+      "reliable_area_fraction": 1.0,
+      "level_status": "ok",
+      "wse_unfiltered_m": 125.93580392690804,
+      "filter_status": "not_evaluated",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    },
+    {
+      "time": "2026-09-02T13:24:21.702874533+00:00",
+      "cycle": 55,
+      "pass_number": 354,
+      "wse_mean_m": 125.90964867086971,
+      "detected_area_ha": 5.059821199550979,
+      "wse_std_m": 0.1561848592993029,
+      "wse_count": 17,
+      "reliable_area_fraction": 1.0,
+      "level_status": "ok",
+      "wse_unfiltered_m": 125.90964867086971,
+      "filter_status": "not_evaluated",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 1
+    },
+    {
+      "time": "2026-09-03T00:13:38.296932700+00:00",
+      "cycle": 55,
+      "pass_number": 367,
+      "wse_mean_m": 126.14645503117488,
+      "detected_area_ha": 5.068248610680904,
+      "wse_std_m": 0.0668061432470137,
+      "wse_count": 13,
+      "reliable_area_fraction": 1.0,
+      "level_status": "ok",
+      "wse_unfiltered_m": 126.14645503117488,
+      "filter_status": "not_evaluated",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 1
+    }
+  ],
+  "dem_curve": {
+    "source": "FABDEM",
+    "method": "bathtub_without_connectivity",
+    "level_m": [
+      126.0,
+      126.0999984741211,
+      126.19999694824219,
+      126.29999542236328,
+      126.39999389648438,
+      126.49999237060547,
+      126.59999084472656,
+      126.69998931884766,
+      126.79998779296875,
+      126.89998626708984,
+      126.99998474121094
+    ],
+    "area_ha": [
+      0.0,
+      1.7845731521788606,
+      6.6727826727866395,
+      11.793773584980894,
+      15.285370175535581,
+      17.380334715391204,
+      18.544211133160196,
+      18.93217454201622,
+      19.242544153805632,
+      19.630507297141527,
+      19.863287891775517
+    ]
+  },
+  "generated_at_utc": "2026-12-15T20:49:17.220681+00:00"
+}

@@ -1,0 +1,53 @@
+{
+  "id": 5026,
+  "id_reference": "index of max_extent shapefile; not a persistent identifier",
+  "series": [
+    {
+      "time": "2025-09-22T19:00:17.273466866+00:00",
+      "cycle": 39,
+      "pass_number": 48,
+      "wse_mean_m": 105.37441974216036,
+      "detected_area_ha": 5.032879968038245,
+      "wse_std_m": 0.4708519340590053,
+      "wse_count": 18,
+      "reliable_area_fraction": 1.0,
+      "level_status": "ok",
+      "wse_unfiltered_m": 105.37441974216036,
+      "filter_status": "not_evaluated",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    }
+  ],
+  "dem_curve": {
+    "source": "FABDEM",
+    "method": "bathtub_without_connectivity",
+    "level_m": [
+      105.80000305175781,
+      105.9000015258789,
+      106.0,
+      106.0999984741211,
+      106.19999694824219,
+      106.29999542236328,
+      106.39999389648438,
+      106.49999237060547,
+      106.59999084472656,
+      106.69998931884766,
+      106.79998779296875
+    ],
+    "area_ha": [
+      0.0,
+      0.3942204334601446,
+      1.576879679905832,
+      2.917227972623978,
+      4.336414241574434,
+      6.386349250112154,
+      7.490162818005829,
+      8.593984858259182,
+      9.224739502954012,
+      9.77665565778598,
+      9.934345217535174
+    ]
+  },
+  "generated_at_utc": "2026-12-15T19:46:42.196269+00:00"
+}

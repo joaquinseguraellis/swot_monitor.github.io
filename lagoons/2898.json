@@ -1,0 +1,99 @@
+{
+  "id": 2898,
+  "id_reference": "index of max_extent shapefile; not a persistent identifier",
+  "series": [
+    {
+      "time": "2024-04-30T02:35:58.951394500+00:00",
+      "cycle": 14,
+      "pass_number": 354,
+      "wse_mean_m": null,
+      "detected_area_ha": 6.407050022523495,
+      "wse_std_m": null,
+      "wse_count": 0,
+      "reliable_area_fraction": 0.0,
+      "level_status": "no_reliable_polygons",
+      "wse_unfiltered_m": null,
+      "filter_status": "missing_level",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    },
+    {
+      "time": "2024-04-30T13:25:24.186156500+00:00",
+      "cycle": 14,
+      "pass_number": 367,
+      "wse_mean_m": null,
+      "detected_area_ha": 5.726150235584303,
+      "wse_std_m": null,
+      "wse_count": 0,
+      "reliable_area_fraction": 0.0,
+      "level_status": "no_reliable_polygons",
+      "wse_unfiltered_m": null,
+      "filter_status": "missing_level",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    },
+    {
+      "time": "2026-03-19T15:23:45.397397566+00:00",
+      "cycle": 47,
+      "pass_number": 354,
+      "wse_mean_m": null,
+      "detected_area_ha": 9.674910463899389,
+      "wse_std_m": null,
+      "wse_count": 0,
+      "reliable_area_fraction": 0.0,
+      "level_status": "no_reliable_polygons",
+      "wse_unfiltered_m": null,
+      "filter_status": "missing_level",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    },
+    {
+      "time": "2026-03-20T02:13:01.838358633+00:00",
+      "cycle": 47,
+      "pass_number": 367,
+      "wse_mean_m": 225.77179158528645,
+      "detected_area_ha": 5.808607410351129,
+      "wse_std_m": 0.1730307251609861,
+      "wse_count": 30,
+      "reliable_area_fraction": 1.0,
+      "level_status": "ok",
+      "wse_unfiltered_m": 225.77179158528645,
+      "filter_status": "not_evaluated",
+      "local_median_m": null,
+      "filter_threshold_m": null,
+      "neighbor_count": 0
+    }
+  ],
+  "dem_curve": {
+    "source": "FABDEM",
+    "method": "bathtub_without_connectivity",
+    "level_m": [
+      225.60000610351562,
+      225.70001220703125,
+      225.80001831054688,
+      225.9000244140625,
+      226.00003051757812,
+      226.10003662109375,
+      226.20004272460938,
+      226.300048828125,
+      226.40005493164062,
+      226.50006103515625
+    ],
+    "area_ha": [
+      0.07973593236345972,
+      3.0299561729174163,
+      6.299107633316302,
+      9.568238578229158,
+      12.119748884133607,
+      12.837362017761995,
+      13.236034173974378,
+      13.395503536841735,
+      13.634707581143713,
+      13.71444226257833
+    ]
+  },
+  "generated_at_utc": "2026-12-15T19:22:53.556218+00:00"
+}
