@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Observatorio de superficie y nivel de lagunas observadas por SWOT y Dynamic World.">
-  <title>Observatorio de lagunas SWOT</title>
+  <meta name="description" content="Observatorio de superficie y nivel de cuerpos de agua.">
+  <title>Observatorio de agua en superficie</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -19,13 +19,13 @@
   <header class="header">
     <div class="header-inner">
       <div>
-        <h1>Observatorio de lagunas</h1>
-        <p>Exploración de la superficie y el nivel de las lagunas.</p>
+        <h1>Observatorio de agua en superficie</h1>
+        <p>Exploración de la superficie y el nivel de cuerpos de agua.</p>
       </div>
       <div class="institution-logos" aria-label="Logos institucionales">
         <img src="logos/color_FCEFyN-UNC.png" alt="Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba">
-        <img src="logos/Conicet_Logo_con_letras.png" alt="CONICET">
-        <img src="logos/IMASL-2017-(TRANSPARENTE).png" alt="IMASL">
+        <img src="logos/Logo IDIT.png" alt="Instituto de Estudios Avanzados en Ingeniería y Tecnología (IDIT CONICET)">
+        <img src="logos/IMASL-2017-(TRANSPARENTE).png" alt="Instituto de Matemática Aplicada San Luis (IMASL CONICET)">
       </div>
     </div>
   </header>
@@ -39,32 +39,71 @@
   <main>
     <div id="page-inicio">
       <section class="intro card" aria-labelledby="intro-title">
-        <p class="eyebrow">Observación del territorio</p>
-        <h2 id="intro-title">Un espacio para explorar las lagunas</h2>
-        <p>Este observatorio reúne información sobre la superficie y el nivel de las lagunas para explorar sus cambios en el tiempo y su distribución en el territorio.</p>
-        <a class="primary-link" href="#mapa">Explorar el mapa</a>
+        <div class="intro-copy">
+          <p class="eyebrow">Monitoreo remoto</p>
+          <h2 id="intro-title">Un espacio para explorar cuerpos de agua superficiales</h2>
+          <p>Este observatorio reúne información sobre la superficie y el nivel de cuerpos de agua para explorar sus cambios en el tiempo y su distribución en el territorio.</p>
+          <a class="primary-link" href="#mapa">Explorar el mapa <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
-      <section class="card methodology" aria-labelledby="methodology-title">
-        <h2 id="methodology-title">Cómo se procesaron los datos</h2>
-        <p>Se combinan observaciones de superficie de Dynamic World y niveles de NASA SWOT para cada laguna. El nivel se obtiene a partir de componentes que cumplen criterios de calidad. La curva hipsométrica área–nivel se estima con FABDEM sin conectividad ni batimetría.</p>
-        <p>Las geometrías de extensión máxima se simplificaron y se muestran en EPSG:4326; no representan la superficie observada en cada fecha. Las observaciones ausentes no equivalen a cero, la curva no se extrapola y no se asume que el datum vertical de ambas fuentes sea equivalente.</p>
-        <p>Los cambios comparan la última observación con el ciclo inmediatamente anterior de la misma pasada, cuando existen ambos datos. Las fechas pueden diferir entre lagunas. El porcentaje de superficie compara la última observación con la máxima observada en su serie. Estos indicadores no incorporan exposición ni vulnerabilidad.</p>
-        <p>Fuentes adicionales: capas hidrográficas de APRHI-PIHC e IDECOR. Fechas de observación expresadas en UTC.</p>
+      <section class="card methodology methodology-overview" aria-labelledby="methodology-title">
+        <div class="methodology-heading">
+          <div>
+            <p class="eyebrow">Del territorio a los datos</p>
+            <h2 id="methodology-title">Metodología</h2>
+          </div>
+          <p class="methodology-intro">El sistema realiza un seguimiento de cuerpos de agua mediante la combinación de observaciones satelitales y datos de elevación del terreno. Cada cuerpo de agua se identifica a partir de un límite de referencia asociado a su extensión histórica. Esto permite comparar las observaciones a lo largo del tiempo dentro de una misma área, aunque el agua que se extienda fuera de ese límite no queda incluida en su superficie estimada.</p>
+        </div>
+        <div class="methodology-grid">
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>Superficie de agua</h3>
+            <p>Para cada fecha de observación se identifica la presencia de agua y vegetación inundada a partir de imágenes satelitales recientes. Las zonas detectadas dentro de cada cuerpo de agua se convierten en polígonos y se calcula su superficie en hectáreas. La clasificación puede combinar imágenes de distintas fechas anteriores a la medición del nivel, por lo que la superficie representada no necesariamente corresponde a un único día.</p>
+          </article>
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>Nivel del agua</h3>
+            <p>El nivel se estima a partir de mediciones satelitales ubicadas sobre la superficie de agua detectada. Se consideran la cantidad de mediciones disponibles, su dispersión y la proporción de superficie con información confiable. Cuando un cuerpo de agua presenta varios sectores, se priorizan aquellos cuyos niveles son compatibles con el sector principal. Si la información no cumple los criterios establecidos, no se informa un nivel para esa observación.</p>
+          </article>
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Control temporal</h3>
+            <p>Para reducir la influencia de valores anómalos, cada nivel se compara con las observaciones cercanas en el tiempo del mismo cuerpo de agua, considerando las distintas pasadas satelitales. Los valores que difieren considerablemente del comportamiento local se excluyen de la serie publicada. Cuando no hay suficientes observaciones cercanas, el nivel se conserva sin esta evaluación. Este control utiliza datos anteriores y posteriores a cada fecha y sus resultados deben interpretarse con cautela ante cambios rápidos reales.</p>
+          </article>
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">04</span>
+            <h3>Relación área–nivel</h3>
+            <p>Para cada cuerpo de agua se obtiene una curva orientativa a partir de las elevaciones del terreno dentro de su límite de referencia. Para distintos niveles se suma la superficie ubicada por debajo de cada cota. Se trata de una aproximación topográfica: no considera la conectividad hidráulica ni reemplaza una medición de la batimetría, por lo que su confiabilidad puede ser limitada, especialmente en sectores permanentemente cubiertos por agua.</p>
+          </article>
+        </div>
+        <div class="methodology-notes">
+          <h3>Resultados y fuentes</h3>
+          <p>Los resultados permiten analizar la evolución de cuerpos de agua en Argentina y complementar otras fuentes de información para la toma de decisiones. No obstante, están sujetos a la disponibilidad y calidad de las observaciones, a la resolución espacial y a las limitaciones de los modelos empleados. La serie publicada incluye únicamente observaciones con valores válidos de nivel y superficie; esto no garantiza por sí solo que el área estimada sea correcta. Para aplicaciones específicas se recomienda contrastar los resultados con mediciones locales y verificar los sistemas de referencia vertical.</p>
+          <p>Actualmente se utilizan observaciones SWOT para el nivel, Dynamic World para identificar la superficie inundada y FABDEM para caracterizar el terreno. La metodología puede adaptarse a otras fuentes de información.</p>
+          <p>Fuentes adicionales: capas hidrográficas de APRHI-PIHC e IDECOR. Fechas de observación expresadas en UTC.</p>
+        </div>
       </section>
-      <section class="card methodology" aria-labelledby="about-title">
+      <section class="card methodology methodology-overview" aria-labelledby="about-title">
         <h2 id="about-title">Quiénes somos</h2>
-        <p>El observatorio presenta información geoespacial para facilitar la exploración de lagunas y sus variaciones. En el encabezado se muestran los logotipos de la Facultad de Ciencias Exactas, Físicas y Naturales de la UNC, CONICET e IMASL.</p>
-      </section>
-      <section class="card methodology" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">Catálogo y actualización</h2>
-        <p>Se muestran exclusivamente las lagunas con JSON en <code>lagoons</code>. El ID corresponde al índice de la capa de extensión máxima y no es persistente.</p>
-        <p>Para actualizar el catálogo, agregar o quitar archivos JSON y ejecutar <code>python export_lagoon_index.py</code> con GeoPandas instalado. Usar <code>--bodies</code> para cambiar la ruta de la capa de referencia. Para abrir localmente la página y cargar los JSON, ejecutar <code>python -m http.server</code> en esta carpeta y visitar <code>http://localhost:8000</code>.</p>
+        <p>Este trabajo es realizado en el marco de una colaboración de dos grupos de investigadores de los cuales esta es una de las ramas en las que se está trabajando.</p>
+        <div class="methodology-grid">
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>IDIT FCEFyN-UNC</h3>
+            <p>Compuesto por investigadores de CONICET, profesores de la FCEFyN-UNC y alumnos de posgrado y grado de las carreras de ingeniería ambiental y civil, nos especializamos en monitoreo de variables hidrológicas, modelación hidrológica e hidráulica y evaluación del riesgo ante inundaciones, tanto en ámbitos rurales como urbanos y en regiones de montaña y de llanura. Todo nuestro trabajo se desarrolla con un enfoque de participación ciudadana.</p>
+          </article>
+          <article class="methodology-step">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>IMASL UNSL</h3>
+            <p>Nombre y descripción del grupo de trabajo.</p>
+          </article>
+        </div>
       </section>
     </div>
     <section id="page-mapa" aria-labelledby="map-title" hidden>
       <div class="section-heading">
-        <div><p class="eyebrow">Exploración territorial</p><h2 id="map-title">Lagunas disponibles</h2></div>
-        <p><strong id="lagoon-count">—</strong> · Seleccioná una laguna en el mapa para ver su detalle.</p>
+        <div><p class="eyebrow">Exploración territorial</p><h2 id="map-title">Cuerpos de agua disponibles</h2></div>
+        <p><strong id="lagoon-count">—</strong> · Seleccioná un cuerpo de agua en el mapa para ver su detalle.</p>
       </div>
       <div class="workspace">
         <div class="map-card">
@@ -77,7 +116,7 @@
             </select>
             <button type="button" id="reset-view">Ver todas</button>
           </div>
-          <div id="map" aria-label="Mapa de lagunas con datos disponibles"></div>
+          <div id="map" aria-label="Mapa de cuerpos de agua con datos disponibles"></div>
           <div class="map-footer">
             <div id="legend" aria-live="polite"></div>
           </div>
@@ -85,7 +124,7 @@
         </div>
         <aside class="card details-card" aria-label="Panel lateral">
           <div class="tabs" role="tablist" aria-label="Panel lateral">
-            <button type="button" role="tab" id="tab-lagoon" data-tab="lagoon" aria-controls="panel-lagoon" aria-selected="true">Laguna seleccionada</button>
+            <button type="button" role="tab" id="tab-lagoon" data-tab="lagoon" aria-controls="panel-lagoon" aria-selected="true">Cuerpo seleccionado</button>
             <button type="button" role="tab" id="tab-layers" data-tab="layers" aria-controls="panel-layers" aria-selected="false" tabindex="-1">Capas</button>
             <button type="button" role="tab" id="tab-ranking" data-tab="ranking" aria-controls="panel-ranking" aria-selected="false" tabindex="-1">Ranking</button>
           </div>
@@ -94,11 +133,11 @@
           </div>
           <div id="panel-ranking" role="tabpanel" aria-labelledby="tab-ranking" tabindex="0" hidden>
             <p class="eyebrow">Priorización exploratoria</p>
-            <h3>Ranking de lagunas</h3>
+            <h3>Ranking de cuerpos de agua</h3>
             <p id="ranking-description" class="small"></p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th scope="col">Posición</th><th scope="col">Laguna</th><th scope="col" id="ranking-metric"></th></tr></thead>
+                <thead><tr><th scope="col">Posición</th><th scope="col">Cuerpo de agua</th><th scope="col" id="ranking-metric"></th></tr></thead>
                 <tbody id="ranking-body"></tbody>
               </table>
             </div>
@@ -106,8 +145,8 @@
           </div>
           <div id="panel-lagoon" role="tabpanel" aria-labelledby="tab-lagoon" tabindex="0">
             <p class="eyebrow">Detalle individual</p>
-            <h3 id="lake-title">Laguna seleccionada</h3>
-            <p id="lake-placeholder">Seleccioná una laguna para consultar sus observaciones.</p>
+            <h3 id="lake-title">Cuerpo de agua seleccionado</h3>
+            <p id="lake-placeholder">Seleccioná un cuerpo de agua para consultar sus observaciones.</p>
             <p id="lake-status" class="small" role="status" aria-live="polite"></p>
             <div id="lake-details" hidden>
               <p class="lake-id" id="lake-id"></p>
@@ -124,6 +163,6 @@
       </div>
     </section>
   </main>
-  <footer>Observatorio de lagunas · Fechas de observación expresadas en UTC</footer>
+  <footer>Observatorio de agua en superficie · Fechas de observación expresadas en UTC</footer>
 </body>
 </html>

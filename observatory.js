@@ -14,7 +14,7 @@ new ResizeObserver(() => map.invalidateSize({ debounceMoveend: true })).observe(
 const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
 }).addTo(map);
-map.attributionControl.addAttribution('Lagunas: NASA SWOT, Dynamic World y FABDEM');
+map.attributionControl.addAttribution('Cuerpos de agua: NASA SWOT, Dynamic World y FABDEM');
 L.control.scale({ imperial: false }).addTo(map);
 const mapErrors = document.getElementById('map-errors');
 const satelliteError = document.createElement('div');
@@ -244,7 +244,7 @@ addIdecorLayer('Vialidad: Red Nacional', 'red_vial_nacional');
 addIdecorLayer('Vialidad: Red Provincial', 'red_vial_provincial');
 addIdecorLayer('Demarcación: Localidades (puntos)', 'localidad_punto');
 
-document.getElementById('lagoon-count').textContent = `${number(features.length, 0)} lagunas`;
+document.getElementById('lagoon-count').textContent = `${number(features.length, 0)} cuerpos de agua`;
 
 const metricConfig = {
   area_change_ha: { title: 'Cambio de superficie', unit: 'ha', diverging: true },
@@ -302,7 +302,7 @@ const lagoonLayer = L.geoJSON(LAGOON_INDEX, {
   style,
   onEachFeature: (feature, layer) => {
     layersById.set(feature.properties.id, layer);
-    layer.bindTooltip(`Laguna ${feature.properties.id}`);
+    layer.bindTooltip(`Cuerpo de agua ${feature.properties.id}`);
     layer.on('click', () => selectLagoon(feature.properties.id, false));
   }
 }).addTo(map);
@@ -315,13 +315,13 @@ function updateMarkers() {
       radius: selectedId === properties.id ? 7 : 4, color: '#fff', weight: 1,
       fillColor: featureColor(properties), fillOpacity: 0.9
     });
-    marker.bindTooltip(`Laguna ${properties.id}`);
+    marker.bindTooltip(`Cuerpo de agua ${properties.id}`);
     marker.on('click', () => selectLagoon(properties.id, true));
     marker.addTo(markers);
   });
 }
 updateMarkers();
-const lagoonControl = addLayerControl('Lagunas disponibles', '#28b7b0', true, checked => {
+const lagoonControl = addLayerControl('Cuerpos de agua disponibles', '#28b7b0', true, checked => {
   if (checked) { lagoonLayer.addTo(map); markers.addTo(map); }
   else { map.removeLayer(lagoonLayer); map.removeLayer(markers); }
 });
@@ -494,7 +494,7 @@ async function selectLagoon(id, zoom) {
   const status = document.getElementById('lake-status');
   document.getElementById('lake-placeholder').hidden = true;
   document.getElementById('lake-details').hidden = true;
-  status.textContent = `Cargando laguna ${id}…`;
+  status.textContent = `Cargando cuerpo de agua ${id}…`;
   try {
     const response = await fetch(`lagoons/${id}.json`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -505,7 +505,7 @@ async function selectLagoon(id, zoom) {
     }
     if (version !== requestVersion) return;
     const properties = feature.properties;
-    document.getElementById('lake-id').textContent = `Laguna ${id}`;
+    document.getElementById('lake-id').textContent = `Cuerpo de agua ${id}`;
     const facts = document.getElementById('lake-facts');
     facts.replaceChildren();
     [
@@ -530,7 +530,7 @@ async function selectLagoon(id, zoom) {
     populateCharts(data);
   } catch (error) {
     if (version !== requestVersion) return;
-    status.textContent = `No se pudieron cargar los datos de la laguna ${id}. Abrí la página desde un servidor web y comprobá que su JSON exista.`;
+    status.textContent = `No se pudieron cargar los datos del cuerpo de agua ${id}. Abrí la página desde un servidor web y comprobá que su JSON exista.`;
     console.error(`Could not load lagoon ${id}:`, error);
   }
 }
@@ -546,8 +546,8 @@ function updateRanking() {
     }).slice(0, 10);
   document.getElementById('ranking-metric').textContent = `${config.title} (${config.unit})`;
   document.getElementById('ranking-description').textContent = config.diverging
-    ? 'Los 10 mayores cambios absolutos entre la última observación y el ciclo anterior de la misma pasada. Las fechas pueden diferir. Elegí una laguna para ubicarla en el mapa.'
-    : 'Las 10 lagunas con mayor porcentaje de su superficie máxima observada. Elegí una laguna para ubicarla en el mapa.';
+    ? 'Los 10 mayores cambios absolutos entre la última observación y el ciclo anterior de la misma pasada. Las fechas pueden diferir. Elegí un cuerpo de agua para ubicarlo en el mapa.'
+    : 'Los 10 cuerpos de agua con mayor porcentaje de su superficie máxima observada. Elegí un cuerpo de agua para ubicarlo en el mapa.';
   const body = document.getElementById('ranking-body');
   body.replaceChildren();
   document.getElementById('ranking-empty').hidden = ranked.length > 0;
@@ -557,7 +557,7 @@ function updateRanking() {
     row.insertCell().textContent = String(index + 1);
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = `Laguna ${properties.id}`;
+    button.textContent = `Cuerpo de agua ${properties.id}`;
     button.addEventListener('click', () => {
       map.fitBounds(layersById.get(properties.id).getBounds(), { maxZoom: 12, padding: [30, 30] });
     });
