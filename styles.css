@@ -30,7 +30,14 @@ section { margin-bottom: 28px; }
 .card, .map-card { background: white; border: 1px solid #dbe8e4; border-radius: 10px; box-shadow: 0 8px 26px rgba(22, 61, 58, .04); }
 .workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 14px; height: clamp(680px, calc(100vh - 200px), 900px); }
 .map-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; min-height: 0; }
-.map-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
+.map-toolbar { position: relative; z-index: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
+.locality-search { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.locality-search input { font: inherit; color: inherit; border: 1px solid #aebfc6; border-radius: 5px; padding: 7px 10px; width: 215px; max-width: 100%; }
+.locality-results, .locality-empty { position: absolute; z-index: 1000; top: 100%; left: 0; width: min(390px, 85vw); max-height: 260px; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #aebfc6; border-radius: 5px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+.locality-empty { padding: 10px 14px; font-size: .85rem; }
+.locality-results [role="option"] { padding: 8px 10px; cursor: pointer; font-size: .85rem; }
+.locality-results [aria-selected="true"], .locality-results [role="option"]:hover { background: #e4efec; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 label { font-size: .85rem; font-weight: 600; }
 select, button { font: inherit; color: inherit; border: 1px solid #aebfc6; border-radius: 5px; background: #fff; padding: 7px 10px; }
 button { cursor: pointer; }
@@ -55,6 +62,11 @@ button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visib
 .layer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 2px 0; border-bottom: 1px solid #e3e8ea; background: #fff; }
 .layer-row label { flex: 1; min-width: 0; }
 .layer-row.dragging { opacity: .45; }
+.locality-layer-legend { flex-basis: 100%; margin: 0 0 6px 22px; color: #4a5a60; font-size: .75rem; }
+.locality-icon { pointer-events: none; }
+.locality-symbol { display: block; position: relative; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #273b45; box-shadow: 0 0 0 1px #273b45; }
+.locality-name { display: none; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #17333b; font-size: 12px; font-weight: 700; white-space: nowrap; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 0 4px #fff; }
+.show-locality-labels .locality-name { display: block; }
 .drag-handle { cursor: grab; color: #7a8a90; user-select: none; letter-spacing: -2px; }
 .move-button { border: 1px solid #b8c4c8; background: #f6f8f9; border-radius: 3px; font-size: .65rem; line-height: 1; padding: 3px 5px; cursor: pointer; }
 .move-button:disabled { opacity: .35; cursor: default; }

@@ -13,6 +13,7 @@
   <script defer src="swtpi.js"></script>
   <script defer src="dw_water.js"></script>
   <script defer src="lagoon_index.js"></script>
+  <script defer src="localities.js"></script>
   <script defer src="observatory.js"></script>
 </head>
 <body>
@@ -80,6 +81,7 @@
           <p>Los resultados permiten analizar la evolución de cuerpos de agua en Argentina y complementar otras fuentes de información para la toma de decisiones. No obstante, están sujetos a la disponibilidad y calidad de las observaciones, a la resolución espacial y a las limitaciones de los modelos empleados. La serie publicada incluye únicamente observaciones con valores válidos de nivel y superficie. Para aplicaciones específicas se recomienda contrastar los resultados con mediciones locales.</p>
           <p>Actualmente se utilizan observaciones de topografía de la superficie de agua de la misión SWOT, la clasificación de Dynamic World para identificar la superficie inundada y el modelo de elevaciones del terreno FABDEM. La metodología puede adaptarse a otras fuentes de información.</p>
           <p>Fuentes adicionales: capas hidrográficas de APRHI-PIHC e IDECOR. Fechas de observación expresadas en UTC.</p>
+          <p>El buscador y la capa de gobiernos locales utilizan puntos de Argentina (BAHRA/IGN, 2022); no necesariamente incluyen todas las localidades. Para actualizarlos, ejecutar <code>python export_localities.py</code> con GeoPandas instalado.</p>
         </div>
       </section>
       <section class="card methodology methodology-overview" aria-labelledby="about-title">
@@ -107,6 +109,13 @@
       <div class="workspace">
         <div class="map-card">
           <div class="map-toolbar">
+            <div class="locality-search">
+              <label for="locality-input">Buscar localidad</label>
+              <input id="locality-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locality-results" aria-describedby="locality-status" autocomplete="off" placeholder="Nombre o provincia">
+              <ul id="locality-results" class="locality-results" role="listbox" aria-label="Resultados de localidades" hidden></ul>
+              <span id="locality-empty" class="locality-empty" aria-hidden="true" hidden>No se encontraron localidades.</span>
+              <span id="locality-status" class="visually-hidden" role="status" aria-live="polite"></span>
+            </div>
             <label for="map-metric">Colorear por</label>
             <select id="map-metric">
               <option value="area_change_ha">Cambio de superficie</option>

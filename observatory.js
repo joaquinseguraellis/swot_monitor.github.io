@@ -242,7 +242,32 @@ function addIdecorLayer(name, layerName) {
 }
 addIdecorLayer('Vialidad: Red Nacional', 'red_vial_nacional');
 addIdecorLayer('Vialidad: Red Provincial', 'red_vial_provincial');
-addIdecorLayer('Demarcación: Localidades (puntos)', 'localidad_punto');
+const localityLayerLegend = document.createElement('p');
+localityLayerLegend.className = 'locality-layer-legend';
+localityLayerLegend.textContent = 'Acercá el mapa para ver los nombres.';
+function updateLocalityLabelVisibility() {
+  map.getContainer().classList.toggle('show-locality-labels', map.getZoom() >= 9);
+}
+map.on('zoomend', updateLocalityLabelVisibility);
+updateLocalityLabelVisibility();
+addOverlay({
+  label: 'Gobiernos locales (BAHRA/IGN)', color: '#273b45', enabled: false, legend: localityLayerLegend,
+  create: pane => {
+    const markers = LOCALITIES.map(locality => {
+      const icon = document.createElement('span');
+      icon.className = 'locality-symbol';
+      const name = document.createElement('span');
+      name.className = 'locality-name';
+      name.textContent = locality.name;
+      icon.appendChild(name);
+      return L.marker([locality.lat, locality.lng], {
+        pane, interactive: false, keyboard: false,
+        icon: L.divIcon({ className: 'locality-icon', html: icon, iconSize: [10, 10], iconAnchor: [5, 5] })
+      });
+    });
+    return L.layerGroup(markers, { attribution: 'Gobiernos locales: BAHRA/IGN' });
+  }
+});
 
 document.getElementById('lagoon-count').textContent = `${number(features.length, 0)} cuerpos de agua`;
 
@@ -328,7 +353,109 @@ const lagoonControl = addLayerControl('Cuerpos de agua disponibles', '#28b7b0', 
 const fullBounds = lagoonLayer.getBounds();
 if (fullBounds.isValid()) map.fitBounds(fullBounds);
 else map.setView([-32, -63], 6);
+const localityInput = document.getElementById('locality-input');
+const localityResults = document.getElementById('locality-results');
+const localityEmpty = document.getElementById('locality-empty');
+const localityStatus = document.getElementById('locality-status');
+const normalizeSearch = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-AR');
+const searchableLocalities = LOCALITIES.map(locality => ({
+  ...locality,
+  nameSearch: normalizeSearch(locality.name),
+  search: normalizeSearch(`${locality.name} ${locality.province}`)
+})).sort((a, b) => a.name.localeCompare(b.name, 'es-AR', { sensitivity: 'base' }) ||
+  a.province.localeCompare(b.province, 'es-AR', { sensitivity: 'base' }) || a.id - b.id);
+let localityMatches = [];
+let activeLocality = -1;
+let localityMarker = null;
+function closeLocalityResults() {
+  localityResults.hidden = true;
+  localityEmpty.hidden = true;
+  localityInput.setAttribute('aria-expanded', 'false');
+  localityInput.removeAttribute('aria-activedescendant');
+  activeLocality = -1;
+}
+function setActiveLocality(index) {
+  activeLocality = index;
+  [...localityResults.children].forEach((option, i) => {
+    option.setAttribute('aria-selected', String(i === index));
+  });
+  const option = localityResults.children[index];
+  if (option) {
+    localityInput.setAttribute('aria-activedescendant', option.id);
+    option.scrollIntoView({ block: 'nearest' });
+  } else localityInput.removeAttribute('aria-activedescendant');
+}
+function selectLocality(locality) {
+  const label = `${locality.name}, ${locality.province}`;
+  localityInput.value = label;
+  closeLocalityResults();
+  localityStatus.textContent = `Mapa centrado en ${label}.`;
+  if (localityMarker) map.removeLayer(localityMarker);
+  const tooltip = document.createElement('span');
+  tooltip.textContent = label;
+  localityMarker = L.circleMarker([locality.lat, locality.lng], {
+    radius: 7, color: '#fff', weight: 2, fillColor: '#075d74', fillOpacity: 1, interactive: false
+  }).addTo(map).bindTooltip(tooltip, { permanent: true, direction: 'top', offset: [0, -8] }).openTooltip();
+  map.setView([locality.lat, locality.lng], 11);
+}
+function updateLocalityResults() {
+  const query = normalizeSearch(localityInput.value.trim());
+  localityResults.replaceChildren();
+  activeLocality = -1;
+  localityInput.removeAttribute('aria-activedescendant');
+  if (query.length < 2) {
+    localityStatus.textContent = query ? 'Escribí al menos dos caracteres.' : '';
+    closeLocalityResults();
+    return;
+  }
+  const terms = query.split(/\s+/);
+  const matches = searchableLocalities.filter(locality => terms.every(term => locality.search.includes(term)))
+    .sort((a, b) => Number(b.nameSearch.startsWith(query)) - Number(a.nameSearch.startsWith(query)));
+  localityMatches = matches.slice(0, 12);
+  localityMatches.forEach((locality, index) => {
+    const option = document.createElement('li');
+    option.id = `locality-option-${index}`;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    option.textContent = `${locality.name}, ${locality.province} · ${locality.type} (ID ${locality.id})`;
+    option.addEventListener('pointerdown', event => event.preventDefault());
+    option.addEventListener('click', () => selectLocality(locality));
+    localityResults.appendChild(option);
+  });
+  localityResults.hidden = localityMatches.length === 0;
+  localityEmpty.hidden = localityMatches.length > 0;
+  localityInput.setAttribute('aria-expanded', String(localityMatches.length > 0));
+  localityStatus.textContent = matches.length
+    ? `${matches.length} resultados${matches.length > 12 ? '; se muestran los primeros 12' : ''}.`
+    : 'No se encontraron localidades.';
+}
+localityInput.addEventListener('input', updateLocalityResults);
+localityInput.addEventListener('focus', () => {
+  if (localityInput.value.trim().length >= 2) updateLocalityResults();
+});
+localityInput.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeLocalityResults();
+  } else if (!localityResults.hidden && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    event.preventDefault();
+    const next = event.key === 'ArrowDown'
+      ? (activeLocality + 1) % localityMatches.length
+      : (activeLocality <= 0 ? localityMatches.length - 1 : activeLocality - 1);
+    setActiveLocality(next);
+  } else if (!localityResults.hidden && event.key === 'Enter') {
+    event.preventDefault();
+    selectLocality(localityMatches[activeLocality < 0 ? 0 : activeLocality]);
+  }
+});
+localityInput.addEventListener('blur', closeLocalityResults);
 document.getElementById('reset-view').addEventListener('click', () => {
+  if (localityMarker) {
+    map.removeLayer(localityMarker);
+    localityMarker = null;
+  }
+  localityInput.value = '';
+  localityStatus.textContent = '';
+  closeLocalityResults();
   if (fullBounds.isValid()) map.fitBounds(fullBounds);
 });
 function updateLegend() {
